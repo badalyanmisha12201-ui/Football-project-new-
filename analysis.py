@@ -25,3 +25,17 @@ plt.xticks(rotation=90)
 plt.tight_layout()
 plt.savefig("charts/points_by_season.png")
 plt.show()
+
+teams = ["Arsenal", "Liverpool"]
+team_averages = [
+    np.mean([int(row["points"]) for row in data if row["team"] == team])
+    for team in teams
+]
+
+plt.figure(figsize=(8, 5))
+plt.bar(teams, team_averages)
+plt.title("Среднее количество очков: Arsenal и Liverpool")
+plt.ylabel("Средние очки")
+plt.tight_layout()
+plt.savefig("charts/team_comparison.png")
+plt.show()
